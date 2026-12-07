@@ -1,0 +1,228 @@
+:root {
+    --navy: #003273;
+    --blue: #2f6fc0;
+    --sky: #2596c8;
+    --ink: #2b4a7a;
+    --line: #e3e7ee;
+    --grey: #e1e1e1;
+    --header-h: 56px;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-padding-top: var(--header-h); }
+
+body {
+    margin: 0;
+    font-family: 'Karla', system-ui, sans-serif;
+    color: var(--ink);
+    background: #fff;
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main { flex: 1; }
+a { color: inherit; }
+img { max-width: 100%; display: block; }
+
+/* ---------- Header (sticks to top while scrolling) ---------- */
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--navy);
+    color: #fff;
+}
+.header-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+    height: var(--header-h);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.brand { color: #fff; text-decoration: none; font-weight: 500; }
+.main-nav { display: flex; gap: 32px; }
+.main-nav a { color: #4fb2e6; text-decoration: none; font-size: 0.9rem; }
+.main-nav a:hover { color: #fff; }
+.main-nav a.active { color: #fff; }
+
+.nav-toggle {
+    display: none;
+    background: none;
+    border: 0;
+    padding: 8px;
+    cursor: pointer;
+}
+.nav-toggle span {
+    display: block;
+    width: 22px;
+    height: 2px;
+    background: #fff;
+    margin: 5px 0;
+}
+
+/* ---------- Layout ---------- */
+.container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+.narrow { max-width: 760px; }
+.center { text-align: center; }
+.section { padding: 56px 0; }
+.section-tight { padding-top: 0; }
+.section-alt { background: #f4f8fc; }
+.section-title { color: var(--blue); font-size: 2rem; font-weight: 400; margin: 0 0 16px; }
+.lead { margin: 0 0 24px; }
+.text-link { color: var(--blue); }
+
+/* ---------- Hero ---------- */
+.hero {
+    padding: 88px 0;
+    background: linear-gradient(90deg, var(--sky) 0%, #8cc8e4 45%, #fff 100%);
+}
+.hero h1 { margin: 0; color: #1b3fa8; font-size: 2.6rem; font-weight: 400; }
+.hero p { margin: 4px 0 0; color: #fff; }
+
+/* ---------- Pills (category buttons) ---------- */
+.pill-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 16px;
+    margin: 0 0 40px;
+}
+.pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--navy);
+    color: #fff;
+    text-decoration: none;
+    font-family: inherit;
+    font-size: 0.95rem;
+    padding: 8px 32px;
+    border: 2px solid var(--navy);
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background 0.15s;
+}
+.pill:hover { background: #0a4596; }
+.pill:focus-visible, .main-nav a:focus-visible, input:focus-visible, textarea:focus-visible {
+    outline: 3px solid #4fb2e6;
+    outline-offset: 2px;
+}
+.pill-active { background: #fff; color: var(--navy); }
+.pill-active:hover { background: #eef4fb; }
+.pill-x { font-size: 1.2rem; line-height: 1; font-weight: 700; }
+.pill-button { margin-top: 8px; }
+
+/* ---------- Search ---------- */
+.search { max-width: 460px; margin: 0 auto 24px; }
+.search input {
+    width: 100%;
+    padding: 10px 20px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    font: inherit;
+    color: var(--ink);
+    box-shadow: 0 2px 10px rgba(0, 50, 115, 0.12);
+}
+
+/* ---------- Menu grid / cards ---------- */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+    margin-bottom: 32px;
+}
+.card {
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    overflow: hidden;
+    background: #fff;
+    box-shadow: 0 1px 6px rgba(0, 0, 0, 0.05);
+}
+.card-image { aspect-ratio: 16 / 9; background: var(--grey); }
+.card-image img { width: 100%; height: 100%; object-fit: cover; }
+.card-body { padding: 16px 20px 18px; }
+.card-body h3 { margin: 0; font-size: 1.15rem; font-weight: 400; color: var(--blue); }
+.card-desc { margin: 4px 0 12px; font-size: 0.9rem; }
+.card-price { margin: 0; text-align: right; font-size: 0.9rem; color: var(--blue); }
+.empty { text-align: center; margin: 48px 0; }
+
+/* ---------- Home info ---------- */
+.info-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+.info h3 { margin: 0 0 8px; color: var(--blue); font-weight: 500; }
+.info p { margin: 0; }
+
+/* ---------- About ---------- */
+.narrow p { text-align: justify; }
+
+/* ---------- Contact form ---------- */
+.contact-form { margin-top: 24px; }
+.field { margin-bottom: 20px; }
+.field label { display: block; margin-bottom: 6px; font-weight: 500; }
+.field input, .field textarea {
+    width: 100%;
+    padding: 10px 14px;
+    font: inherit;
+    color: var(--ink);
+    border: 1px solid #b9c6da;
+    border-radius: 6px;
+}
+.field .invalid { border-color: #c0392b; background: #fff6f5; }
+.error { margin: 6px 0 0; color: #c0392b; font-size: 0.9rem; }
+.alert { padding: 12px 16px; border-radius: 6px; margin-bottom: 8px; }
+.alert-success { background: #e8f6ec; color: #1e6b3a; border: 1px solid #b7e1c4; }
+.alert-error { background: #fdecea; color: #a5281b; border: 1px solid #f3c1bb; }
+
+/* ---------- Footer ---------- */
+.site-footer {
+    background: var(--navy);
+    color: #fff;
+    text-align: center;
+    padding: 28px 24px;
+}
+.site-footer p { margin: 0; font-size: 0.9rem; }
+
+/* ---------- Tablet ---------- */
+@media (max-width: 900px) {
+    .grid { grid-template-columns: repeat(2, 1fr); gap: 24px; }
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 640px) {
+    .container { padding: 0 16px; }
+    .header-inner { padding: 0 16px; }
+
+    .nav-toggle { display: block; }
+    .main-nav {
+        display: none;
+        position: absolute;
+        top: var(--header-h);
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        gap: 0;
+        background: var(--navy);
+        border-top: 1px solid rgba(255, 255, 255, 0.15);
+    }
+    .main-nav.open { display: flex; }
+    .main-nav a { padding: 14px 16px; font-size: 1rem; }
+
+    .hero { padding: 56px 0; }
+    .hero h1 { font-size: 1.8rem; }
+    .section { padding: 36px 0; }
+    .section-title { font-size: 1.6rem; }
+
+    .pill-row { gap: 10px; margin-bottom: 28px; }
+    .pill { padding: 8px 22px; }
+
+    .grid, .info-grid { grid-template-columns: 1fr; gap: 20px; }
+    .narrow p { text-align: left; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
+}
